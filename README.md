@@ -14,13 +14,13 @@ documentation.
 > Demo / simulation software: fictional data only, no real payment rails and
 > no real message delivery.
 
-## 📸 Screenshot Gallery
+## 📸 Image Gallery
 
 ### Task 1 — Finora (Banking App)
 
-![Finora dashboard](task1/finora/docs/dashboard.png)
+![Finora dashboard reference](task1/finora/src/main/resources/images/reference.png)
 
-![Finora admin login](task1/finora/docs/login.png)
+![Finora logo](task1/finora/src/main/resources/images/logo.png)
 
 Full details: [task1/finora/README.md](task1/finora/README.md)
 
@@ -38,21 +38,21 @@ Full details: [task3/README.md](task3/README.md)
 
 ### Task 4 — Smart Parking Lot Management System
 
-![Smart Parking dashboard](task4/smart-parking-system/docs/screenshots/dashboard.png)
+![Smart Parking dashboard banner](task4/smart-parking-system/parking-desktop/src/main/resources/images/dashboard-banner.jpg)
 
-![Vehicle entry](task4/smart-parking-system/docs/screenshots/vehicle-entry.png)
+![Parking lot](task4/smart-parking-system/parking-desktop/src/main/resources/images/parking-lot.jpg)
 
-![Vehicle exit and payment](task4/smart-parking-system/docs/screenshots/vehicle-exit.png)
+![Parking exit](task4/smart-parking-system/parking-desktop/src/main/resources/images/exit.jpg)
 
-![Parking floors](task4/smart-parking-system/docs/screenshots/parking-floors.png)
+![Smart Parking login background](task4/smart-parking-system/parking-desktop/src/main/resources/images/login-background.png)
 
-![Ticket history](task4/smart-parking-system/docs/screenshots/ticket-history.png)
+![Compact car](task4/smart-parking-system/parking-desktop/src/main/resources/images/vehicles/compact-car.jpg)
 
-![Pricing management](task4/smart-parking-system/docs/screenshots/pricing-management.png)
+![SUV](task4/smart-parking-system/parking-desktop/src/main/resources/images/vehicles/suv.jpg)
 
-![Reports](task4/smart-parking-system/docs/screenshots/reports.png)
+![Motorcycle](task4/smart-parking-system/parking-desktop/src/main/resources/images/vehicles/motorcycle.jpg)
 
-![Settings](task4/smart-parking-system/docs/screenshots/settings.png)
+![EV charging](task4/smart-parking-system/parking-desktop/src/main/resources/images/vehicles/ev-charging.jpg)
 
 #### UML Class Diagram — Smart Parking
 
