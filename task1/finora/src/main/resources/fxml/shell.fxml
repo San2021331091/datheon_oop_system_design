@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.ShellController">
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="header">
+            <ImageView fx:id="bankLogo" fitWidth="58" fitHeight="58" preserveRatio="true">
+                <image><Image url="@../images/logo-128.png"/></image>
+            </ImageView>
+            <VBox alignment="CENTER_LEFT" styleClass="brand">
+                <Label text="Finora" styleClass="wordmark"/>
+                <Label text="Secure. Smart. Reliable." styleClass="tagline"/>
+            </VBox>
+            <Region fx:id="divider" styleClass="divider"/>
+            <Label fx:id="headline" text="Core Banking Management System" styleClass="headline"/>
+            <StackPane fx:id="banner" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="160">
+                <ImageView fx:id="building" fitHeight="88" managed="false">
+                    <image><Image url="@../images/reference.png"/></image>
+                </ImageView>
+                <Region styleClass="fade"/>
+            </StackPane>
+            <HBox alignment="CENTER" spacing="14" styleClass="profile">
+                <Label fx:id="avatar"/>
+                <VBox alignment="CENTER_LEFT" spacing="3">
+                    <Label fx:id="profileName" text="Admin" styleClass="profile-name"/>
+                    <Label fx:id="profileDetail" text="Administrator" styleClass="profile-detail"/>
+                </VBox>
+            </HBox>
+        </HBox>
+    </top>
+    <center>
+        <StackPane>
+            <HBox fx:id="body">
+                <VBox fx:id="sidebar" styleClass="sidebar" minWidth="214" prefWidth="214" maxWidth="214">
+                    <ScrollPane fx:id="navScroll" fitToWidth="true" hbarPolicy="NEVER"
+                                vbarPolicy="AS_NEEDED" styleClass="nav-scroll" VBox.vgrow="ALWAYS">
+                        <VBox fx:id="navigation" spacing="4"/>
+                    </ScrollPane>
+                    <SVGPath fill="#10b981" scaleY="0.45" content="M0 60 C45 -7 151 56 205 0 L205 16 C145 62 44 5 0 71 Z M0 83 C43 20 141 83 205 33 L205 37 C140 88 50 28 0 88 Z"/>
+                    <Label fx:id="motto" text="Your Trusted Banking Partner" styleClass="motto" textAlignment="CENTER" alignment="CENTER" maxWidth="Infinity"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label fx:id="feedback" visible="false" maxWidth="Infinity" wrapText="true"/>
+                    <ScrollPane fx:id="contentScroll" fitToWidth="true" fitToHeight="false"
+                                hbarPolicy="AS_NEEDED" vbarPolicy="ALWAYS"
+                                styleClass="page-scroll" VBox.vgrow="ALWAYS">
+                        <StackPane fx:id="content"/>
+                    </ScrollPane>
+                </VBox>
+            </HBox>
+            <VBox fx:id="loading" alignment="CENTER" spacing="12" styleClass="loading">
+                <ProgressIndicator maxWidth="38" maxHeight="38"/>
+                <Label text="Loading…" styleClass="strong"/>
+            </VBox>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="status-bar">
+            <Label fx:id="indicator" text="●"/>
+            <Label fx:id="connection" text="Checking connection…"/>
+            <Label text="   |   "/>
+            <Label text="Demo data   •   BDT"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="time" graphicTextGap="8"/>
+        </HBox>
+    </bottom>
+</BorderPane>

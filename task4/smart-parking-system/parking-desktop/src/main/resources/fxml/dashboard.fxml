@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parking.desktop.controller.DashboardController">
+  <padding><Insets top="20" right="22" bottom="24" left="22"/></padding>
+
+  <StackPane fx:id="bannerPane" styleClass="banner">
+    <ImageView fx:id="bannerImage"/>
+    <Region styleClass="banner-shade" mouseTransparent="true"/>
+    <VBox spacing="4" alignment="CENTER_LEFT">
+      <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+      <Label fx:id="bannerTitle" text="Smart Parking Lot" styleClass="banner-title"/>
+      <Label text="Live availability, revenue and ticket activity" styleClass="banner-subtitle" wrapText="true"/>
+      <HBox spacing="10">
+        <Button text="Quick Vehicle Entry" onAction="#quickEntry" styleClass="primary-button"/>
+        <Button text="Quick Vehicle Exit" onAction="#quickExit" styleClass="secondary-button"/>
+      </HBox>
+    </VBox>
+  </StackPane>
+  <FlowPane hgap="12" vgap="12">
+    <VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+      <Label text="Total Capacity" styleClass="stat-label" wrapText="true"/><Label fx:id="capacityLabel" text="-" styleClass="stat-value" wrapText="true"/></VBox><VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+      <Label text="Available Slots" styleClass="stat-label" wrapText="true"/><Label fx:id="availableLabel" text="-" styleClass="stat-value" wrapText="true"/></VBox>
+    <VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+      <Label text="Occupied Slots" styleClass="stat-label" wrapText="true"/><Label fx:id="occupiedLabel" text="-" styleClass="stat-value" wrapText="true"/></VBox><VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+      <Label text="Out of Service" styleClass="stat-label" wrapText="true"/><Label fx:id="oosLabel" text="-" styleClass="stat-value" wrapText="true"/></VBox>
+    <VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+      <Label text="Today's Revenue" styleClass="stat-label" wrapText="true"/><Label fx:id="revenueLabel" text="-" styleClass="stat-value" wrapText="true"/></VBox><VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+      <Label text="Active Tickets" styleClass="stat-label" wrapText="true"/><Label fx:id="activeLabel" text="-" styleClass="stat-value" wrapText="true"/></VBox>
+  </FlowPane>
+  <FlowPane hgap="12" vgap="12">
+    <VBox spacing="10" styleClass="card chart-card"><Label text="Floor-wise Occupancy" styleClass="card-title"/><BarChart fx:id="floorChart" title="Floor Occupancy" prefHeight="300" HBox.hgrow="ALWAYS"><xAxis><CategoryAxis/></xAxis><yAxis><NumberAxis/></yAxis></BarChart></VBox>
+    <VBox spacing="10" styleClass="card chart-card"><Label text="Weekly Revenue" styleClass="card-title"/><BarChart fx:id="revenueChart" title="Weekly Revenue" prefHeight="300" HBox.hgrow="ALWAYS"><xAxis><CategoryAxis/></xAxis><yAxis><NumberAxis/></yAxis></BarChart></VBox>
+  </FlowPane>
+  <VBox spacing="10" styleClass="card"><Label text="Recent Tickets" styleClass="card-title"/><TableView fx:id="recentTable" prefHeight="280"/></VBox>
+  <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+
+</VBox>

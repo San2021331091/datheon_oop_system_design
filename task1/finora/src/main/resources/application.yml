@@ -1,0 +1,42 @@
+spring:
+  main:
+    web-application-type: none
+    banner-mode: "off"
+  config:
+    # finora/.env holds DATABASE_URL / DIRECT_URL (Prisma Postgres). Never commit it.
+    import: optional:file:./.env[.properties]
+  datasource:
+    # URL/credentials are derived from DATABASE_URL (pooled, Prisma Postgres)
+    # by DatabaseEnvironmentPostProcessor; DB_URL is an offline JDBC fallback.
+    hikari:
+      # Small desktop pool; generous timeouts for a cloud database.
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      validation-timeout: 10000
+      idle-timeout: 300000
+      keepalive-time: 300000
+      max-lifetime: 600000
+  flyway:
+    # Flyway connects with DIRECT_URL (see DatabaseEnvironmentPostProcessor).
+    create-schemas: true
+  jpa:
+    # Explicit dialect: without it Hibernate needs JDBC metadata at startup
+    # and a failed connection surfaces as the misleading "Unable to determine
+    # Dialect without JDBC metadata" instead of the real connection error.
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+finora:
+  seed-demo: ${FINORA_SEED_DEMO:false}
+  policies:
+    savings-rate: 0.04
+    savings-minimum: 500.00
+    overdraft-limit: 1000.00
+    maintenance-fee: 25.00
+    high-yield-rate: 0.065
+    qualifying-balance: 10000.00

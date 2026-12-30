@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parking.desktop.controller.SettingsController">
+  <padding><Insets top="20" right="22" bottom="24" left="22"/></padding>
+
+  <VBox spacing="10" styleClass="card"><Label text="Settings" styleClass="card-title"/>
+    <Label text="Parking lot name" styleClass="field-label"/>
+    <TextField fx:id="lotNameField" styleClass="input"/>
+    <Label text="Address" styleClass="field-label"/>
+    <TextField fx:id="addressField" styleClass="input"/>
+    <Label text="Currency" styleClass="field-label"/>
+    <TextField fx:id="currencyField" styleClass="input"/>
+    <Label text="Default allocation strategy" styleClass="field-label"/>
+    <ComboBox fx:id="strategyBox" maxWidth="Infinity" styleClass="input"/>
+    <Label text="Theme" styleClass="field-label"/>
+    <ComboBox fx:id="themeBox" maxWidth="Infinity" styleClass="input"/>
+    <Label fx:id="capacityLabel" styleClass="muted-label" wrapText="true"/>
+    <HBox spacing="10">
+      <Button text="Save Settings" onAction="#save" styleClass="primary-button"/>
+      <Button text="Reload" onAction="#load" styleClass="secondary-button"/>
+    </HBox>
+  </VBox>
+  <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+
+</VBox>

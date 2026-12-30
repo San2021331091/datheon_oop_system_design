@@ -1,0 +1,162 @@
+/* Balance statement */
+.dashboard { -fx-padding: 24; }
+.root:compact .dashboard { -fx-padding: 16; }
+.root:short .dashboard { -fx-padding: 16 24; }
+.root:compact:short .dashboard { -fx-padding: 16; }
+.section-head { -fx-padding: 0 20; -fx-min-height: 56; -fx-pref-height: 56; }
+.section-title { -fx-font-family: "Segoe UI Semibold"; -fx-text-fill: -ink; -fx-font-size: 17px; }
+.root:compact .section-head { -fx-padding: 0 16; }
+.root:short .section-head { -fx-min-height: 44; -fx-pref-height: 44; }
+.root:compact .section-title { -fx-font-size: 16px; }
+.button.text-link {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-size: 13px;
+    -fx-background-color: transparent;
+    -fx-text-fill: -blue;
+    -fx-graphic-text-gap: 8;
+    -fx-padding: 4 0 4 4;
+}
+.text-link .ikonli-font-icon { -fx-icon-color: -blue; }
+.button.text-link:hover { -fx-underline: true; }
+.button.text-link:pressed { -fx-text-fill: #103461; }
+
+/* Monthly balances from the ledger */
+.period {
+    -fx-effect: null;
+    -fx-background-color: white;
+    -fx-border-color: #d6dce5;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-pref-height: 32;
+    -fx-font-size: 13px;
+}
+.period .list-cell { -fx-text-fill: -secondary; -fx-padding: 0 0 0 12; }
+.period .arrow { -fx-background-color: -secondary; }
+.period:hover { -fx-background-color: #f7f9fc; }
+.trend-caption { -fx-padding: 0 20; -fx-font-size: 13px; }
+.root:compact .trend-caption { -fx-padding: 0 16; }
+#delta { -fx-font-family: "Segoe UI Semibold"; }
+#comparison { -fx-text-fill: -subtle; }
+#chart { -fx-padding: 16 16 12 12; }
+.root:short #chart { -fx-padding: 4 12 8 8; }
+#chart .chart-content { -fx-padding: 4; }
+#chart .chart-plot-background { -fx-background-color: transparent; }
+#chart .chart-horizontal-grid-lines {
+    -fx-stroke: #e4e9ef;
+    -fx-stroke-width: 1;
+    -fx-stroke-dash-array: 4 4;
+}
+#chart .axis {
+    -fx-border-color: transparent;
+    -fx-tick-label-fill: -subtle;
+    -fx-tick-label-font-size: 12px;
+    -fx-tick-label-font-family: "Consolas";
+    -fx-font-weight: normal;
+}
+#chart .chart-series-area-line {
+    -fx-stroke: #1964d6;
+    -fx-stroke-width: 3;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+#chart .chart-series-area-fill {
+    -fx-fill: linear-gradient(to bottom, #3079ed34, #3079ed05);
+}
+#chart .chart-area-symbol {
+    -fx-padding: 10;
+    -fx-background-radius: 12;
+    -fx-background-insets: 6, 8;
+    -fx-background-color: #1964d6, white;
+}
+#chart #currentMonth, #chart .chart-area-symbol:hover, #chart .chart-area-symbol:focused {
+    -fx-background-color: #dbeaff, white, #1556bd;
+    -fx-background-insets: 0, 3, 5;
+}
+
+/* The posting type, account reference and date stay together even on small screens. */
+.activity { -fx-padding: 0 0 8 0; }
+.root:short .activity { -fx-padding: 0 0 4 0; }
+#recent {
+    -fx-padding: 0 16;
+    -fx-table-cell-border-color: transparent;
+    -fx-background-color: transparent;
+}
+.root:compact #recent { -fx-padding: 0 12; }
+#recent .column-header, #recent .filler, #recent .column-header-background {
+    -fx-background-color: white;
+    -fx-border-width: 0;
+    -fx-pref-height: 28;
+    -fx-cursor: default;
+}
+#recent .column-header .label {
+    -fx-alignment: center-left;
+    -fx-padding: 0 2;
+    -fx-text-fill: -subtle;
+    -fx-font-weight: normal;
+    -fx-font-size: 12px;
+}
+#recent .column-header.numeric .label { -fx-alignment: center-right; }
+#recent .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-width: 1 0 0 0;
+    -fx-border-color: #ebeff4;
+}
+#recent .table-row-cell:empty { -fx-border-color: transparent; }
+#recent .table-row-cell:filled:hover { -fx-background-color: #f5f8fd; }
+#recent .table-row-cell:filled:selected { -fx-background-color: #e6effd; }
+#recent:focused .table-row-cell:filled:focused { -fx-border-width: 1; -fx-border-color: -blue; }
+#recent .table-cell { -fx-padding: 0 4; -fx-border-width: 0; }
+#recent .table-cell.numeric {
+    -fx-alignment: center-right;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 14px;
+}
+#recent .table-cell.credit { -fx-text-fill: #117052; }
+#recent .table-cell.debit { -fx-text-fill: #a43444; }
+.root:compact #recent .table-cell.numeric { -fx-font-size: 13px; }
+.entry-type { -fx-font-family: "Segoe UI Semibold"; -fx-font-size: 14px; -fx-text-fill: -ink; }
+.entry-meta, .account-reference, .holder { -fx-font-size: 12px; -fx-text-fill: -subtle; }
+.root:short .entry-type { -fx-font-size: 13px; }
+.root:short .entry-meta { -fx-font-size: 11px; }
+
+/* Accounts and actions */
+#rows { -fx-padding: 0 20 8 20; }
+.root:compact #rows { -fx-padding: 0 16 4 16; }
+.account-row.ruled { -fx-border-color: #ebeff4; -fx-border-width: 1 0 0 0; }
+.product-icon {
+    -fx-min-width: 32;
+    -fx-max-width: 32;
+    -fx-min-height: 32;
+    -fx-max-height: 32;
+    -fx-background-color: #f0f4f9;
+    -fx-background-radius: 8;
+}
+.product-icon .ikonli-font-icon { -fx-icon-color: -secondary; }
+.product-name, .row-balance { -fx-font-family: "Segoe UI Semibold"; -fx-text-fill: -ink; }
+.account-reference { -fx-font-family: "Consolas"; -fx-font-size: 13px; }
+.row-balance { -fx-font-size: 17px; }
+.root:compact .row-balance { -fx-font-size: 15px; }
+.root:compact .account-row { -fx-spacing: 8; }
+.root:short .account-row .holder { -fx-font-size: 11px; }
+.root:compact .account-row .text-link { -fx-graphic-text-gap: 4; }
+.actions { -fx-padding: 4 20 20 20; }
+.root:compact .actions { -fx-padding: 0 16 16 16; -fx-hgap: 8; -fx-vgap: 8; }
+.root:short .actions { -fx-padding: 0 16 16 16; }
+.button.action {
+    -fx-background-color: white;
+    -fx-border-color: #d8e0ea;
+    -fx-text-fill: -ink;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-graphic-text-gap: 8;
+    -fx-padding: 0 8;
+    -fx-min-width: 0;
+    -fx-min-height: 36;
+}
+.action .ikonli-font-icon { -fx-icon-color: -secondary; }
+.button.action:hover { -fx-background-color: #f5f8fd; -fx-border-color: #aabed9; }
+.button.action:pressed { -fx-background-color: #e7eef8; }
+#createAccount { -fx-background-color: -blue; -fx-border-color: transparent; -fx-text-fill: white; }
+#createAccount .ikonli-font-icon { -fx-icon-color: white; }
+#createAccount:hover { -fx-background-color: #104aa6; }
+#createAccount:pressed { -fx-background-color: #123f82; }
+.root:compact .button.action { -fx-font-size: 13px; }

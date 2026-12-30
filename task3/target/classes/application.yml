@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: order-management-pipeline
+  main:
+    web-application-type: none
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+

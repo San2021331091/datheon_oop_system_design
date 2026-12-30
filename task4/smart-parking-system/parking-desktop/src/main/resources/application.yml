@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: smart-parking-system
+  main:
+    web-application-type: none
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+parking:
+  lot:
+    name: Smart Parking Lot
+  seed:
+    layout: "10,15,5,5;10,10,10,5;5,15,10,10"
+logging:
+  level:
+    com.parking: INFO

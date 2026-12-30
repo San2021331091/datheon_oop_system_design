@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parking.desktop.controller.ParkingFloorsController">
+  <padding><Insets top="20" right="22" bottom="24" left="22"/></padding>
+
+  <StackPane fx:id="floorsPane" styleClass="banner">
+    <ImageView fx:id="floorsImage"/>
+    <Region styleClass="banner-shade" mouseTransparent="true"/>
+    <VBox spacing="4" alignment="CENTER_LEFT">
+      <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+      <Label text="Parking Floors" styleClass="banner-title"/>
+      <Label text="Multi-floor parking with live slot availability" styleClass="banner-subtitle"/>
+    </VBox>
+  </StackPane>
+  <VBox spacing="10" styleClass="card"><Label text="Parking Floor Map" styleClass="card-title"/>
+    <FlowPane hgap="10" vgap="10">
+      <ComboBox fx:id="floorBox" styleClass="input"/>
+      <ComboBox fx:id="typeBox" styleClass="input"/>
+      <ComboBox fx:id="statusBox" styleClass="input"/>
+      <Button text="Refresh" onAction="#load" styleClass="secondary-button"/>
+    </FlowPane>
+    <Label fx:id="occupancyLabel" styleClass="result-label" wrapText="true"/>
+    <FlowPane fx:id="slotGrid" hgap="10" vgap="10"/>
+    <Label text="Green available · Red occupied · Yellow reserved · Blue EV charging · Gray out of service" styleClass="muted-label" wrapText="true"/>
+  </VBox>
+  <VBox spacing="10" styleClass="card"><Label text="Slot Details" styleClass="card-title"/>
+    <Label fx:id="detailsLabel" text="Select a slot to see details." styleClass="result-label" wrapText="true"/>
+    <Button text="Toggle Out of Service" onAction="#toggleOutOfService" styleClass="secondary-button"/>
+  </VBox>
+  <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+
+</VBox>

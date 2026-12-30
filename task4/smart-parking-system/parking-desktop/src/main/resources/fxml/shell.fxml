@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane fx:id="root" styleClass="shell" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parking.desktop.controller.ShellController">
+  <left>
+    <VBox styleClass="sidebar" spacing="6">
+      <padding><Insets top="18" right="14" bottom="18" left="14"/></padding>
+      <HBox spacing="10" alignment="CENTER_LEFT">
+        <ImageView fitWidth="42" fitHeight="42" preserveRatio="true">
+          <image><Image url="@/images/logo-128.png"/></image>
+        </ImageView>
+        <VBox spacing="0">
+          <Label fx:id="lotNameLabel" text="Smart Parking" styleClass="sidebar-title" wrapText="true"/>
+          <Label text="Parking Management" styleClass="sidebar-subtitle" wrapText="true"/>
+        </VBox>
+      </HBox>
+      <Region prefHeight="14"/>
+      <Button fx:id="navDashboard" text="Dashboard" onAction="#goDashboard" styleClass="nav-button" maxWidth="Infinity"/>
+      <Button fx:id="navEntry" text="Vehicle Entry" onAction="#goEntry" styleClass="nav-button" maxWidth="Infinity"/>
+      <Button fx:id="navExit" text="Vehicle Exit" onAction="#goExit" styleClass="nav-button" maxWidth="Infinity"/>
+      <Button fx:id="navFloors" text="Parking Floors" onAction="#goFloors" styleClass="nav-button" maxWidth="Infinity"/>
+      <Button fx:id="navHistory" text="Ticket History" onAction="#goHistory" styleClass="nav-button" maxWidth="Infinity"/>
+      <Button fx:id="navPricing" text="Pricing" onAction="#goPricing" styleClass="nav-button" maxWidth="Infinity"/>
+      <Button fx:id="navReports" text="Reports" onAction="#goReports" styleClass="nav-button" maxWidth="Infinity"/>
+      <Button fx:id="navSettings" text="Settings" onAction="#goSettings" styleClass="nav-button" maxWidth="Infinity"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label text="Admin" styleClass="sidebar-subtitle"/>
+    </VBox>
+  </left>
+  <center>
+    <VBox>
+      <HBox styleClass="header" alignment="CENTER_LEFT" spacing="12">
+        <padding><Insets top="14" right="22" bottom="14" left="22"/></padding>
+        <Label fx:id="pageTitle" text="Dashboard" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" styleClass="status-label"/>
+        <Button text="Refresh" onAction="#refresh" styleClass="secondary-button"/>
+      </HBox>
+      <ScrollPane fx:id="contentScroll" fitToWidth="true" fitToHeight="false"
+                  vbarPolicy="ALWAYS" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+        <VBox fx:id="contentBox" styleClass="content"/>
+      </ScrollPane>
+    </VBox>
+  </center>
+</BorderPane>

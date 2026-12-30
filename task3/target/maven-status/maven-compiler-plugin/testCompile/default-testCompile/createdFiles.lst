@@ -1,0 +1,3 @@
+com\portfolio\order\config\DatabaseConfigManagerTest.class
+com\portfolio\order\observer\OrderEventSubjectTest.class
+com\portfolio\order\payment\PaymentHandlerFactoryTest.class

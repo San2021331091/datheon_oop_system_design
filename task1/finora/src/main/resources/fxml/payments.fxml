@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="16" styleClass="page">
+    <Label text="Payments" styleClass="title"/>
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE" styleClass="finora-tabs">
+        <Tab text="Pay &amp; Transfer">
+            <fx:include source="pay-transfer.fxml"/>
+        </Tab>
+        <Tab text="Scheduled Payments">
+            <fx:include source="scheduled.fxml"/>
+        </Tab>
+    </TabPane>
+</VBox>

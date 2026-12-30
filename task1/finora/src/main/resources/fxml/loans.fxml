@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.LoansController" spacing="14" styleClass="tab-page">
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="Demo Personal Loan"/></HBox>
+        <VBox styleClass="form" spacing="10">
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Account" styleClass="strong"/>
+                    <ComboBox fx:id="loanAccount" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="200">
+                    <Label text="Principal (BDT)" styleClass="strong"/>
+                    <TextField fx:id="principal" promptText="50000"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="140">
+                    <Label text="Term (months)" styleClass="strong"/>
+                    <ComboBox fx:id="term" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6">
+                    <Label text=" " styleClass="strong"/>
+                    <Button onAction="#apply" text="Apply &amp; Disburse"/>
+                </VBox>
+            </FlowPane>
+            <Label fx:id="quote" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+            <Separator/>
+            <Label fx:id="loanSelectedLabel" styleClass="subheading" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <TextField fx:id="repayAmount" promptText="Repayment (BDT)" prefWidth="200"/>
+                <Button fx:id="repayButton" onAction="#repay" text="Repay Selected Loan"/>
+                <Button onAction="#refresh" text="Refresh" styleClass="secondary"/>
+            </FlowPane>
+        </VBox>
+    </VBox>
+    <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+        <HBox styleClass="panel-head"><Label text="My Loans"/></HBox>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="130"/>
+    </VBox>
+</VBox>

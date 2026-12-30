@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.DashboardController" spacing="16" styleClass="page">
+    <HBox styleClass="page-head">
+        <Label text="Dashboard" styleClass="title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="hideToggle" onAction="#toggleBalances" text="Hide balances" styleClass="secondary"/>
+    </HBox>
+    <HBox fx:id="metrics" spacing="15"/>
+    <GridPane hgap="16" vgap="16" VBox.vgrow="ALWAYS" minHeight="640">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="54"/>
+            <ColumnConstraints percentWidth="46"/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints percentHeight="58"/>
+            <RowConstraints percentHeight="42"/>
+        </rowConstraints>
+        <VBox styleClass="panel">
+            <HBox styleClass="panel-head">
+                <Label fx:id="overview" text="Account Balance Overview"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="period" styleClass="period" prefWidth="144"/>
+            </HBox>
+            <AreaChart fx:id="chart" animated="false" legendVisible="false" VBox.vgrow="ALWAYS" minWidth="0" minHeight="0">
+                <xAxis><CategoryAxis side="BOTTOM" gapStartAndEnd="false" animated="false"/></xAxis>
+                <yAxis><NumberAxis animated="false" minorTickVisible="false"/></yAxis>
+            </AreaChart>
+        </VBox>
+        <VBox GridPane.columnIndex="1" styleClass="panel">
+            <HBox styleClass="panel-head">
+                <Label fx:id="recentHeading" text="Recent Transactions"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#ledger" text="View All  →" styleClass="link"/>
+            </HBox>
+            <TableView fx:id="recent" styleClass="compact" VBox.vgrow="ALWAYS" minHeight="0" minWidth="0"/>
+        </VBox>
+        <VBox GridPane.rowIndex="1" styleClass="panel">
+            <HBox styleClass="panel-head"><Label fx:id="myAccounts" text="My Accounts"/></HBox>
+            <VBox fx:id="rows" minHeight="192" prefHeight="192" VBox.vgrow="ALWAYS" alignment="TOP_CENTER" fillWidth="true"/>
+        </VBox>
+        <VBox GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="panel">
+            <HBox styleClass="panel-head"><Label fx:id="quick" text="Quick Actions"/></HBox>
+            <HBox fx:id="actions" styleClass="actions" minHeight="0" alignment="CENTER" VBox.vgrow="ALWAYS" spacing="12"/>
+        </VBox>
+    </GridPane>
+</VBox>

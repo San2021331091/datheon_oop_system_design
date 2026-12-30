@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.SettingsController" styleClass="page" spacing="16">
+    <Label text="Settings" styleClass="title"/>
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="System Status"/></HBox>
+        <VBox styleClass="form" spacing="14">
+            <Label text="Finora 1.0   •   Core Banking Management System" styleClass="subheading"/>
+            <Label text="Core banking workspace   •   Secure admin access"/>
+            <Separator/>
+            <HBox spacing="14" alignment="CENTER_LEFT">
+                <Label text="Database" styleClass="strong"/>
+                <Label fx:id="status" text="Checking…"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Check Connection" onAction="#check"/>
+            </HBox>
+        </VBox>
+    </VBox>
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="Demo Policies for New Accounts"/></HBox>
+        <VBox fx:id="policies" styleClass="form" spacing="12"/>
+    </VBox>
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="Cards, Loans &amp; Security"/></HBox>
+        <VBox styleClass="form" spacing="10">
+            <Label text="Demo cards store only the last four digits, with freeze / block and a daily limit. No full card number or PIN is stored." wrapText="true"/>
+            <Label text="Demo loans: 9.00% p.a. simple interest, 3-36 months, one active loan per account, eligibility up to the higher of ৳ 50,000 or 3x the balance (cap ৳ 500,000)." wrapText="true"/>
+            <Label text="Your password is stored securely and cannot be seen by anyone — not even here. Five failed login attempts lock the account for 15 minutes." wrapText="true"/>
+        </VBox>
+    </VBox>
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="Admin Account"/></HBox>
+        <VBox styleClass="form" spacing="12">
+            <HBox spacing="14" alignment="CENTER_LEFT">
+                <Label text="Signed in as" styleClass="strong"/>
+                <Label fx:id="adminName" text="Admin"/>
+            </HBox>
+            <Separator/>
+            <Label text="Change password" styleClass="subheading"/>
+            <GridPane hgap="14" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="170"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Current password" styleClass="strong" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="currentPassword" promptText="Current password" maxWidth="420"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="New password" styleClass="strong" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="newPassword" promptText="10+ chars: upper, lower, digit, symbol" maxWidth="420"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Confirm new password" styleClass="strong" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="confirmPassword" promptText="Type the new password again" maxWidth="420"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+            <VBox fx:id="changeChecklistBox"/>
+            <HBox>
+                <Button fx:id="changePasswordButton" text="Change Password" onAction="#changePassword"/>
+            </HBox>
+            <Label text="Your new password is stored securely and cannot be seen by anyone. Five failed login attempts lock the account for 15 minutes." styleClass="muted" wrapText="true" maxWidth="Infinity"/>
+        </VBox>
+    </VBox>
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="Admin Users"/></HBox>
+        <VBox styleClass="form" spacing="12">
+            <Label text="Admins who can log in to Finora. Passwords are stored securely and are never shown here." styleClass="muted" wrapText="true" maxWidth="Infinity"/>
+            <TableView fx:id="admins" prefHeight="150"/>
+            <HBox spacing="10">
+                <Button fx:id="toggleAdmin" text="Disable" onAction="#toggleAdmin" styleClass="secondary"/>
+                <Button fx:id="deleteAdmin" text="Delete" onAction="#deleteAdmin" styleClass="danger"/>
+            </HBox>
+            <Separator/>
+            <Label text="Add admin" styleClass="subheading"/>
+            <GridPane hgap="14" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="170"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Username" styleClass="strong" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="newAdminUsername" promptText="3-40 characters" maxWidth="420"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Password" styleClass="strong" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="newAdminPassword" promptText="10+ chars: upper, lower, digit, symbol" maxWidth="420"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Confirm password" styleClass="strong" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="newAdminConfirm" promptText="Type the password again" maxWidth="420"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+            <VBox fx:id="addChecklistBox"/>
+            <HBox>
+                <Button fx:id="addAdminButton" text="Add Admin" onAction="#addAdmin"/>
+            </HBox>
+            <Separator/>
+            <Label text="Reset selected admin's password" styleClass="subheading"/>
+            <GridPane hgap="14" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="170"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="New password" styleClass="strong" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="resetPassword" promptText="10+ chars: upper, lower, digit, symbol" maxWidth="420"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Confirm new password" styleClass="strong" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="resetConfirm" promptText="Type the new password again" maxWidth="420"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <VBox fx:id="resetChecklistBox"/>
+            <HBox>
+                <Button fx:id="resetAdminPassword" text="Reset Password" onAction="#resetAdminPassword" styleClass="secondary"/>
+            </HBox>
+            <Label text="You cannot disable or delete yourself, and the last enabled admin cannot be disabled or deleted. Disabling or deleting takes effect at that admin's next login." styleClass="muted" wrapText="true" maxWidth="Infinity"/>
+        </VBox>
+    </VBox>
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="Danger Zone — Remove Demo Data"/></HBox>
+        <VBox styleClass="form" spacing="12">
+            <Label text="Permanently delete ALL banking data: accounts, ledger history, cards, goals, loans, scheduled payments, beneficiaries and alerts. Admin users are kept, so you stay signed in. Demo data will not come back when Finora restarts. This cannot be undone." styleClass="muted" wrapText="true" maxWidth="Infinity"/>
+            <HBox>
+                <Button text="Remove Demo Data" onAction="#removeDemoData" styleClass="danger"/>
+            </HBox>
+        </VBox>
+    </VBox>
+    <Label text="Educational demo only. Use fictional names and transactions. Never enter real banking passwords, PINs or personal banking details." styleClass="muted" wrapText="true" maxWidth="Infinity"/>
+</VBox>

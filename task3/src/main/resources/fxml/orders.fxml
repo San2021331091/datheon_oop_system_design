@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:id="root"
+            fx:controller="com.portfolio.order.ui.OrderDashboardController"
+            styleClass="app-root">
+    <top>
+        <HBox fx:id="header" spacing="14" styleClass="header">
+            <Label text="Order Management" styleClass="header-title"/>
+            <Region minWidth="0" HBox.hgrow="ALWAYS"/>
+            <HBox spacing="10" styleClass="header-actions">
+                <Button text="Refresh" onAction="#refreshOrders" styleClass="secondary-button"/>
+                <Button text="Close App" onAction="#closeApplication" styleClass="close-button"/>
+            </HBox>
+        </HBox>
+    </top>
+    <left>
+        <VBox fx:id="sidebar" spacing="12" styleClass="sidebar">
+            <Label text="Create Order" styleClass="section-title"/>
+            <Label text="Customer email"/>
+            <TextField fx:id="emailField" promptText="customer@example.com"/>
+            <Label text="Amount"/>
+            <TextField fx:id="amountField" promptText="125.50"/>
+            <Label text="Payment method"/>
+            <ComboBox fx:id="paymentMethodField" maxWidth="Infinity"/>
+            <Button text="Create Order" onAction="#createOrder" maxWidth="Infinity" styleClass="primary-button"/>
+
+            <Separator/>
+
+            <Label text="Update Selected Order" styleClass="section-title"/>
+            <ComboBox fx:id="statusField" promptText="Select status" maxWidth="Infinity"/>
+            <Button text="Update Status" onAction="#updateSelectedStatus" maxWidth="Infinity" styleClass="secondary-button"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox fx:id="content" spacing="10" styleClass="content">
+            <Label text="Orders" styleClass="section-title"/>
+            <TableView fx:id="orderTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="Order ID" prefWidth="260"/>
+                    <TableColumn fx:id="emailColumn" text="Customer" prefWidth="220"/>
+                    <TableColumn fx:id="amountColumn" text="Amount" prefWidth="110"/>
+                    <TableColumn fx:id="paymentColumn" text="Payment" prefWidth="130"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="150"/>
+                </columns>
+            </TableView>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status success"/>
+        </VBox>
+    </center>
+</BorderPane>

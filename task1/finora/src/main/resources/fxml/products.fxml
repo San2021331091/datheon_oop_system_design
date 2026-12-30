@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="16" styleClass="page">
+    <Label text="Cards, Goals &amp; Loans" styleClass="title"/>
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE" styleClass="finora-tabs">
+        <Tab text="Cards">
+            <fx:include source="cards.fxml"/>
+        </Tab>
+        <Tab text="Savings Goals">
+            <fx:include source="goals.fxml"/>
+        </Tab>
+        <Tab text="Loans">
+            <fx:include source="loans.fxml"/>
+        </Tab>
+    </TabPane>
+</VBox>

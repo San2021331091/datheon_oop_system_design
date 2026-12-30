@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.CardsController" spacing="14" styleClass="tab-page">
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="Demo Debit Cards"/></HBox>
+        <VBox styleClass="form" spacing="10">
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Linked account" styleClass="strong"/>
+                    <ComboBox fx:id="cardAccount" maxWidth="Infinity" minWidth="0"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="170" minWidth="120">
+                    <Label text="Daily limit (BDT)" styleClass="strong"/>
+                    <TextField fx:id="limit" promptText="Daily limit"/>
+                </VBox>
+                <VBox spacing="6">
+                    <Label text=" " styleClass="strong"/>
+                    <Button fx:id="issueCard" onAction="#issue" text="Issue Card"/>
+                </VBox>
+                <VBox spacing="6">
+                    <Label text=" " styleClass="strong"/>
+                    <Button fx:id="setLimitButton" onAction="#setLimit" text="Set Limit" styleClass="secondary"/>
+                </VBox>
+            </FlowPane>
+            <Label fx:id="limitHint" styleClass="muted" wrapText="true" minWidth="0" maxWidth="Infinity" visible="false" managed="false"/>
+            <Label fx:id="cardSelectedLabel" styleClass="subheading" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <Button fx:id="activateCard" onAction="#activate" text="Activate Card"/>
+                <Button fx:id="freezeCard" onAction="#freeze" text="Freeze" styleClass="secondary"/>
+                <Button fx:id="unfreezeCard" onAction="#unfreeze" text="Unfreeze" styleClass="secondary"/>
+                <Button fx:id="blockCard" onAction="#block" text="Block Card" styleClass="danger"/>
+                <Button fx:id="unblockCard" onAction="#unblock" text="Unblock Card"/>
+            </FlowPane>
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <TextField fx:id="merchant" promptText="Demo merchant" minWidth="0" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="purchaseAmount" promptText="Amount (BDT)" prefWidth="150" minWidth="110"/>
+                <Button fx:id="purchaseButton" onAction="#purchase" text="Simulate Purchase"/>
+            </FlowPane>
+            <Label fx:id="inactiveNote" visible="false" managed="false" wrapText="true" minWidth="0" maxWidth="Infinity" styleClass="inactive-note"
+                   text="This card is not activated yet. Press Activate Card before using it."/>
+            <Label fx:id="blockedNote" visible="false" managed="false" wrapText="true" minWidth="0" maxWidth="Infinity" styleClass="blocked-note"
+                   text="This card is blocked. Press Unblock Card to make it active again, or issue a new card."/>
+            <Label text="Only the last four digits exist. No full card number or PIN is stored." styleClass="muted"/>
+        </VBox>
+    </VBox>
+    <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+        <HBox styleClass="panel-head"><Label text="My Cards"/></HBox>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="130"/>
+        <HBox styleClass="toolbar"><Button onAction="#refresh" text="Refresh" styleClass="secondary"/></HBox>
+    </VBox>
+</VBox>

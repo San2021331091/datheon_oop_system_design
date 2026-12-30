@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.AlertsController" spacing="16" styleClass="page">
+    <HBox styleClass="page-head">
+        <Label text="Alerts" styleClass="title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="summary" styleClass="strong"/>
+    </HBox>
+    <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+        <HBox styleClass="panel-head"><Label text="Transaction &amp; Account Alerts"/></HBox>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="160"/>
+        <HBox styleClass="toolbar">
+            <Button onAction="#markAllRead" text="Mark All as Read"/>
+            <Button onAction="#refresh" text="Refresh" styleClass="secondary"/>
+        </HBox>
+    </VBox>
+</VBox>

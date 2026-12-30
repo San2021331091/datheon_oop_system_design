@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.TransactionsController" spacing="16" styleClass="page">
+    <Label text="Transactions" styleClass="title"/>
+    <HBox spacing="16">
+        <VBox styleClass="panel" prefWidth="500" minWidth="0" HBox.hgrow="ALWAYS">
+            <HBox styleClass="panel-head"><Label text="New Transaction"/></HBox>
+            <VBox styleClass="form" spacing="10">
+                <Label text="Account" styleClass="strong"/>
+                <ComboBox fx:id="picker" maxWidth="Infinity"/>
+                <Label text="Transaction type" styleClass="strong"/>
+                <ComboBox fx:id="type" maxWidth="Infinity"/>
+                <Label text="Amount (BDT)" styleClass="strong"/>
+                <TextField fx:id="amount" promptText="0.00"/>
+                <Label text="Description" styleClass="strong"/>
+                <TextField fx:id="description" promptText="Optional, up to 200 characters"/>
+                <Region prefHeight="4"/>
+                <Button fx:id="submit" onAction="#review" text="Review Transaction" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+        <VBox styleClass="panel" prefWidth="400" minWidth="0" HBox.hgrow="ALWAYS">
+            <HBox styleClass="panel-head"><Label text="Account Overview"/></HBox>
+            <VBox styleClass="form" spacing="14">
+                <Label fx:id="holder" styleClass="subheading" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+                <Label fx:id="accountName" styleClass="muted" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+                <Separator/>
+                <Label text="Current balance" styleClass="muted"/>
+                <Label fx:id="balance" styleClass="title"/>
+                <Label fx:id="policy" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+                <Separator/>
+                <HBox spacing="8">
+                    <Button text="Ledger History" fx:id="history" onAction="#history" styleClass="secondary"/>
+                    <Button text="Refresh" onAction="#refresh" styleClass="secondary"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

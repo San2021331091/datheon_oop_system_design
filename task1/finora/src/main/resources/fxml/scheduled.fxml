@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.ScheduledController" spacing="14" styleClass="tab-page">
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="New Standing Instruction"/></HBox>
+        <VBox styleClass="form" spacing="10">
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="From account" styleClass="strong"/>
+                    <ComboBox fx:id="from" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="210">
+                    <Label text="Destination" styleClass="strong"/>
+                    <ComboBox fx:id="destination" maxWidth="Infinity"/>
+                </VBox>
+                <VBox fx:id="toBox" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="To account" styleClass="strong"/>
+                    <ComboBox fx:id="to" maxWidth="Infinity"/>
+                </VBox>
+                <VBox fx:id="beneficiaryBox" spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Beneficiary / bill" styleClass="strong"/>
+                    <ComboBox fx:id="beneficiary" maxWidth="Infinity"/>
+                </VBox>
+            </FlowPane>
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <VBox spacing="6" prefWidth="150">
+                    <Label text="Amount (BDT)" styleClass="strong"/>
+                    <TextField fx:id="amount" promptText="0.00"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="170">
+                    <Label text="Category" styleClass="strong"/>
+                    <ComboBox fx:id="category" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="140">
+                    <Label text="Repeats" styleClass="strong"/>
+                    <ComboBox fx:id="frequency" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="150">
+                    <Label text="First due" styleClass="strong"/>
+                    <DatePicker fx:id="firstDue" editable="false" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="150">
+                    <Label text="End date (optional)" styleClass="strong"/>
+                    <DatePicker fx:id="endDate" editable="false" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Description" styleClass="strong"/>
+                    <TextField fx:id="description" promptText="Optional"/>
+                </VBox>
+            </FlowPane>
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <Button onAction="#create" text="Create Scheduled Payment"/>
+                <Label fx:id="dueLabel" styleClass="muted"/>
+                <Button fx:id="processDue" onAction="#processDue" text="Process Due Payments Now"/>
+            </FlowPane>
+            <Label text="Due payments run only when you press Process Due Payments. Monthly interest and fees are never auto-processed." styleClass="muted" wrapText="true"/>
+        </VBox>
+    </VBox>
+    <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+        <HBox styleClass="panel-head"><Label text="Scheduled Payments"/></HBox>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="120"/>
+        <HBox styleClass="toolbar">
+            <Button fx:id="cancelButton" onAction="#cancel" text="Cancel Selected" styleClass="secondary"/>
+            <Button onAction="#refresh" text="Refresh" styleClass="secondary"/>
+        </HBox>
+    </VBox>
+</VBox>

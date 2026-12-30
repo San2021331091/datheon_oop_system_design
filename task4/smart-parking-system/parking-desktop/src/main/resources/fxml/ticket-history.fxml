@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parking.desktop.controller.TicketHistoryController">
+  <padding><Insets top="20" right="22" bottom="24" left="22"/></padding>
+
+  <VBox spacing="10" styleClass="card"><Label text="Ticket History" styleClass="card-title"/>
+    <FlowPane hgap="10" vgap="10">
+      <TextField fx:id="searchField" promptText="Search ticket or registration" prefWidth="280" styleClass="input"/>
+      <ComboBox fx:id="typeBox" styleClass="input"/>
+      <ComboBox fx:id="statusBox" styleClass="input"/>
+      <Button text="Search" onAction="#search" styleClass="primary-button"/>
+    </FlowPane>
+    <TableView fx:id="table" prefHeight="420"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+      <Button fx:id="prevButton" text="Previous" onAction="#prev" styleClass="secondary-button"/>
+      <Label fx:id="pageLabel" styleClass="muted-label"/>
+      <Button fx:id="nextButton" text="Next" onAction="#next" styleClass="secondary-button"/>
+    </HBox>
+    <Label fx:id="detailsLabel" styleClass="result-label" wrapText="true"/>
+  </VBox>
+  <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+
+</VBox>

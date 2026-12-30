@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parking.desktop.controller.PricingController">
+  <padding><Insets top="20" right="22" bottom="24" left="22"/></padding>
+
+  <VBox spacing="10" styleClass="card"><Label text="Pricing Management" styleClass="card-title"/>
+    <Label text="Hourly rates and dynamic multipliers. Peak hours are 8-10 AM and 5-8 PM." styleClass="muted-label" wrapText="true"/>
+    <GridPane fx:id="pricingGrid" hgap="14" vgap="10"/>
+    <HBox spacing="10">
+      <Button text="Save Pricing" onAction="#save" styleClass="primary-button"/>
+      <Button text="Reload" onAction="#load" styleClass="secondary-button"/>
+    </HBox>
+  </VBox>
+  <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+
+</VBox>

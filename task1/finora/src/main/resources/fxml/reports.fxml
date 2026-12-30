@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.ReportsController" spacing="16" styleClass="page">
+    <HBox styleClass="page-head">
+        <Label text="Reports" styleClass="title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="All-time totals   •   Demo data   •   BDT" styleClass="strong"/>
+    </HBox>
+    <HBox fx:id="metrics" spacing="15"/>
+    <HBox spacing="16" VBox.vgrow="ALWAYS" minHeight="220">
+        <VBox styleClass="panel" HBox.hgrow="ALWAYS" prefWidth="535" minWidth="0">
+            <HBox styleClass="panel-head"><Label text="Account Balances"/></HBox>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="100"/>
+            <HBox styleClass="toolbar">
+                <Label text="Total balance" styleClass="strong"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="balance" styleClass="subheading"/>
+            </HBox>
+        </VBox>
+        <VBox styleClass="panel" HBox.hgrow="ALWAYS" prefWidth="440" minWidth="0">
+            <HBox styleClass="panel-head"><Label text="Transaction Totals (BDT)"/></HBox>
+            <BarChart fx:id="chart" legendVisible="false" animated="false" VBox.vgrow="ALWAYS" minHeight="100" minWidth="0">
+                <xAxis><CategoryAxis animated="false"/></xAxis>
+                <yAxis><NumberAxis animated="false" minorTickVisible="false"/></yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+    <VBox styleClass="panel" prefHeight="185">
+        <HBox styleClass="panel-head"><Label text="Spending by Category"/></HBox>
+        <TableView fx:id="categories" VBox.vgrow="ALWAYS" minHeight="70"/>
+    </VBox>
+</VBox>

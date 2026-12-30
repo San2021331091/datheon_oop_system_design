@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.GoalsController" spacing="14" styleClass="tab-page">
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label text="Savings Goals / DPS Pots"/></HBox>
+        <VBox styleClass="form" spacing="10">
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Linked account" styleClass="strong"/>
+                    <ComboBox fx:id="goalAccount" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Goal name" styleClass="strong"/>
+                    <TextField fx:id="name" promptText="Emergency fund, laptop, travel…"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="170">
+                    <Label text="Target (BDT)" styleClass="strong"/>
+                    <TextField fx:id="target" promptText="100000"/>
+                </VBox>
+                <VBox spacing="6" prefWidth="160">
+                    <Label text="Target date" styleClass="strong"/>
+                    <DatePicker fx:id="targetDate" editable="false" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6">
+                    <Label text=" " styleClass="strong"/>
+                    <Button onAction="#create" text="Create Goal"/>
+                </VBox>
+            </FlowPane>
+            <Label fx:id="goalSelectedLabel" styleClass="subheading" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+            <ProgressBar fx:id="progress" maxWidth="Infinity" prefHeight="16"/>
+            <FlowPane hgap="12" vgap="8" alignment="CENTER_LEFT">
+                <TextField fx:id="moveAmount" promptText="Amount (BDT)" prefWidth="180"/>
+                <Button fx:id="contributeButton" onAction="#contribute" text="Add to Goal"/>
+                <Button fx:id="withdrawButton" onAction="#withdraw" text="Withdraw to Account" styleClass="secondary"/>
+                <Button fx:id="cancelButton" onAction="#cancel" text="Cancel Goal" styleClass="danger"/>
+            </FlowPane>
+        </VBox>
+    </VBox>
+    <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+        <HBox styleClass="panel-head"><Label text="My Goals"/></HBox>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS" minHeight="130"/>
+        <HBox styleClass="toolbar"><Button onAction="#refresh" text="Refresh" styleClass="secondary"/></HBox>
+    </VBox>
+</VBox>

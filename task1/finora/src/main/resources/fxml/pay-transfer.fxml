@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.PaymentsController" spacing="16" styleClass="tab-page">
+    <VBox styleClass="panel" prefWidth="460" minWidth="0" HBox.hgrow="ALWAYS">
+        <HBox styleClass="panel-head"><Label text="Send Money / Pay Bill"/></HBox>
+        <VBox styleClass="form" spacing="10">
+            <Label text="Payment type" styleClass="strong"/>
+            <ComboBox fx:id="mode" maxWidth="Infinity"/>
+            <Label text="From account" styleClass="strong"/>
+            <ComboBox fx:id="from" maxWidth="Infinity"/>
+            <Label fx:id="fromBalance" styleClass="muted" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+            <Label fx:id="destinationLabel" text="To account" styleClass="strong"/>
+            <VBox fx:id="toBox" spacing="6">
+                <ComboBox fx:id="to" maxWidth="Infinity"/>
+            </VBox>
+            <VBox fx:id="beneficiaryBox" spacing="6">
+                <ComboBox fx:id="beneficiary" maxWidth="Infinity"/>
+            </VBox>
+            <VBox fx:id="categoryBox" spacing="6">
+                <Label text="Bill category" styleClass="strong"/>
+                <ComboBox fx:id="category" maxWidth="Infinity"/>
+            </VBox>
+            <Label text="Amount (BDT)" styleClass="strong"/>
+            <TextField fx:id="amount" promptText="0.00"/>
+            <Label text="Description" styleClass="strong"/>
+            <TextField fx:id="description" promptText="Optional, up to 200 characters"/>
+            <Button fx:id="paySubmit" onAction="#review" text="Review Payment" maxWidth="Infinity"/>
+            <Button onAction="#refresh" text="Refresh" styleClass="secondary" maxWidth="Infinity"/>
+        </VBox>
+    </VBox>
+    <VBox styleClass="panel" HBox.hgrow="ALWAYS" minWidth="0">
+        <HBox styleClass="panel-head"><Label text="Saved Beneficiaries"/></HBox>
+        <TableView fx:id="beneficiaries" VBox.vgrow="ALWAYS" minHeight="150"/>
+        <VBox styleClass="form" spacing="10">
+            <Label text="Add beneficiary (fictional demo details only)" styleClass="strong"/>
+            <FlowPane hgap="10" vgap="8" alignment="CENTER_LEFT">
+                <TextField fx:id="newName" promptText="Name" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="newType" prefWidth="170"/>
+            </FlowPane>
+            <FlowPane hgap="10" vgap="8" alignment="CENTER_LEFT">
+                <TextField fx:id="newProvider" promptText="Bank / wallet / biller" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="newReference" promptText="Demo reference" HBox.hgrow="ALWAYS"/>
+            </FlowPane>
+            <FlowPane hgap="10" vgap="8" alignment="CENTER_LEFT">
+                <Button onAction="#addBeneficiary" text="Save Beneficiary"/>
+                <Button onAction="#removeBeneficiary" text="Remove Selected" styleClass="secondary"/>
+            </FlowPane>
+            <Label text="References are masked in lists and statements. Never enter real account or wallet numbers." styleClass="muted" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+        </VBox>
+    </VBox>
+</HBox>

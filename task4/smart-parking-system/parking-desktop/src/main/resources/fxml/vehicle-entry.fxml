@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parking.desktop.controller.VehicleEntryController">
+  <padding><Insets top="20" right="22" bottom="24" left="22"/></padding>
+
+  <FlowPane hgap="12" vgap="12">
+    <VBox spacing="6" styleClass="photo-card"><ImageView fx:id="motoImage"/><Label text="Motorcycle" styleClass="photo-label"/></VBox>
+    <VBox spacing="6" styleClass="photo-card"><ImageView fx:id="compactImage"/><Label text="Compact Car" styleClass="photo-label"/></VBox>
+    <VBox spacing="6" styleClass="photo-card"><ImageView fx:id="suvImage"/><Label text="Large SUV" styleClass="photo-label"/></VBox>
+    <VBox spacing="6" styleClass="photo-card"><ImageView fx:id="evImage"/><Label text="Electric Vehicle" styleClass="photo-label"/></VBox>
+  </FlowPane>
+  <VBox spacing="10" styleClass="card"><Label text="Park a Vehicle" styleClass="card-title"/>
+    <Label text="Registration number" styleClass="field-label"/>
+    <TextField fx:id="registrationField" promptText="e.g. DHAKA-METRO-12345" styleClass="input"/>
+    <Label text="Owner name (optional)" styleClass="field-label"/>
+    <TextField fx:id="ownerField" promptText="Owner name" styleClass="input"/>
+    <Label text="Vehicle category" styleClass="field-label"/>
+    <ComboBox fx:id="vehicleTypeBox" maxWidth="Infinity" styleClass="input"/>
+    <Label text="Allocation strategy" styleClass="field-label"/>
+    <ComboBox fx:id="strategyBox" maxWidth="Infinity" styleClass="input"/>
+    <HBox spacing="10">
+      <Button fx:id="parkButton" text="Park Vehicle" onAction="#park" styleClass="primary-button"/>
+      <Button text="Reset" onAction="#reset" styleClass="secondary-button"/>
+    </HBox>
+    <Label fx:id="resultLabel" styleClass="result-label" wrapText="true"/>
+  </VBox>
+  <VBox spacing="10" styleClass="card"><Label text="Ticket Preview" styleClass="card-title"/><TextArea fx:id="ticketPreview" editable="false" prefHeight="220" styleClass="mono-area"/></VBox>
+  <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+
+</VBox>

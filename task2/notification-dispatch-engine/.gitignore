@@ -1,0 +1,11 @@
+backend/target/
+backend/data/
+desktop/node_modules/
+desktop/dist/
+desktop/.vite/
+.maven/
+.env
+.edge-capture-profile/
+*.log
+Thumbs.db
+.DS_Store

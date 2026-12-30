@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parking.desktop.controller.VehicleExitController">
+  <padding><Insets top="20" right="22" bottom="24" left="22"/></padding>
+
+  <StackPane fx:id="exitPane" styleClass="banner">
+    <ImageView fx:id="exitImage"/>
+    <Region styleClass="banner-shade" mouseTransparent="true"/>
+    <VBox spacing="4" alignment="CENTER_LEFT">
+      <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+      <Label text="Vehicle Exit" styleClass="banner-title"/>
+      <Label text="Check the fee, pay and drive out" styleClass="banner-subtitle"/>
+    </VBox>
+  </StackPane>
+  <VBox spacing="10" styleClass="card"><Label text="Vehicle Exit and Payment" styleClass="card-title"/>
+    <Label text="Ticket number" styleClass="field-label"/>
+    <TextField fx:id="ticketField" promptText="e.g. PKG-2026-000001" styleClass="input"/>
+    <Label text="or registration number" styleClass="field-label"/>
+    <TextField fx:id="registrationField" promptText="Registration number" styleClass="input"/>
+    <Button text="Search" onAction="#search" styleClass="primary-button"/>
+    <Label fx:id="detailsLabel" styleClass="result-label" wrapText="true"/>
+    <Label text="Payment method" styleClass="field-label"/>
+    <ComboBox fx:id="paymentBox" maxWidth="Infinity" styleClass="input"/>
+    <Button fx:id="confirmButton" text="Confirm Payment and Complete Exit" onAction="#confirmExit" styleClass="primary-button"/>
+  </VBox>
+  <VBox spacing="10" styleClass="card"><Label text="Receipt" styleClass="card-title"/><TextArea fx:id="receiptArea" editable="false" prefHeight="300" styleClass="mono-area"/></VBox>
+  <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+
+</VBox>

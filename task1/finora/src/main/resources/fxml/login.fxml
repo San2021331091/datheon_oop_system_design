@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.LoginController"
+            fx:id="root" fitToWidth="true" fitToHeight="false" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            styleClass="login-root">
+    <StackPane fx:id="loginContent" styleClass="login-scroll-content">
+    <VBox alignment="CENTER" spacing="16" maxWidth="460" styleClass="login-card">
+        <ImageView fx:id="logo" fitWidth="88" fitHeight="88" preserveRatio="true">
+            <image><Image url="@../images/logo-128.png"/></image>
+        </ImageView>
+        <VBox alignment="CENTER" spacing="2">
+            <Label text="Finora" styleClass="login-wordmark"/>
+            <Label text="Secure. Smart. Reliable." styleClass="login-tagline"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="4">
+            <Label fx:id="title" text="Admin Login" styleClass="login-title"/>
+            <Label fx:id="subtitle" text="Log in to continue to the core banking workspace."
+                   styleClass="muted" wrapText="true" textAlignment="CENTER" maxWidth="360"/>
+        </VBox>
+        <Label fx:id="message" visible="false" managed="false" wrapText="true"
+               maxWidth="Infinity" styleClass="login-message"/>
+        <VBox spacing="12">
+            <VBox spacing="5">
+                <Label text="Username" styleClass="strong"/>
+                <TextField fx:id="username" promptText="Admin username" onAction="#submit"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label fx:id="passwordLabel" text="Password" styleClass="strong"/>
+                <PasswordField fx:id="password" promptText="Password" onAction="#submit"/>
+            </VBox>
+            <VBox fx:id="confirmBox" spacing="10" visible="false" managed="false">
+                <VBox spacing="5">
+                    <Label text="Confirm password" styleClass="strong"/>
+                    <PasswordField fx:id="confirm" promptText="Type the password again" onAction="#submit"/>
+                </VBox>
+                <VBox fx:id="checklistBox" spacing="4"/>
+            </VBox>
+        </VBox>
+        <Button fx:id="submit" text="Log In" defaultButton="true" maxWidth="Infinity"
+                styleClass="login-submit" onAction="#submit"/>
+        <Hyperlink fx:id="forgotLink" text="Forgot password?" styleClass="login-link"
+                   onAction="#showForgotPassword"/>
+        <Hyperlink fx:id="backLink" text="Back to login" styleClass="login-link"
+                   visible="false" managed="false" onAction="#showLogin"/>
+        <Label fx:id="hint" styleClass="muted, small" wrapText="true" textAlignment="CENTER" maxWidth="360"
+               text="Your password is stored securely and cannot be seen by anyone."/>
+    </VBox>
+    </StackPane>
+</ScrollPane>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.AccountsController" spacing="16" styleClass="page">
+    <HBox styleClass="page-head">
+        <Label text="Accounts" styleClass="title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+  Create Account" onAction="#create" fx:id="newAccount"/>
+    </HBox>
+    <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+        <HBox styleClass="toolbar">
+            <TextField fx:id="search" promptText="Search by holder or account number" HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="filter" prefWidth="180"/>
+            <Button text="Clear" onAction="#clear" styleClass="secondary"/>
+        </HBox>
+        <TableView fx:id="accounts" VBox.vgrow="ALWAYS" minHeight="110"/>
+    </VBox>
+    <VBox styleClass="panel">
+        <HBox styleClass="panel-head"><Label fx:id="heading" text="Account Details"/></HBox>
+        <VBox fx:id="details" styleClass="form" spacing="10">
+            <Label fx:id="name" styleClass="subheading"/>
+            <Label fx:id="policy" styleClass="muted" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+            <FlowPane fx:id="actions" hgap="10" vgap="8" alignment="CENTER_LEFT">
+                <Button onAction="#deposit" text="Deposit"/>
+                <Button onAction="#withdraw" text="Withdraw" styleClass="secondary"/>
+                <Button onAction="#history" text="Ledger History" styleClass="secondary"/>
+                <Button fx:id="freezeAccount" onAction="#freeze" text="Freeze" styleClass="secondary"/>
+                <Button fx:id="unfreezeAccount" onAction="#unfreeze" text="Unfreeze" styleClass="secondary"/>
+                <Button fx:id="closeAccount" onAction="#close" text="Close Account" styleClass="danger"/>
+            </FlowPane>
+        </VBox>
+        <VBox fx:id="createForm" styleClass="form" spacing="12">
+            <FlowPane hgap="10" vgap="8" alignment="CENTER_LEFT">
+                <TextField fx:id="holder" promptText="Fictional holder name" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="type" prefWidth="165"/>
+                <Button fx:id="saveAccount" text="Open Account" onAction="#save"/>
+                <Button text="Cancel" onAction="#cancel" styleClass="secondary"/>
+            </FlowPane>
+            <Label fx:id="newPolicy" wrapText="true" minWidth="0" maxWidth="Infinity"/>
+            <Label text="New accounts start at ৳ 0.00. Use Deposit to add funds." styleClass="muted"/>
+        </VBox>
+    </VBox>
+</VBox>

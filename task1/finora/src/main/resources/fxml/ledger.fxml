@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.finora.ui.controller.LedgerController" spacing="16" styleClass="page">
+    <Label text="Ledger History" styleClass="title"/>
+    <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+        <HBox styleClass="panel-head"><Label text="Transaction Ledger"/></HBox>
+        <FlowPane styleClass="toolbar" hgap="10" vgap="8" alignment="CENTER_LEFT">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Account" styleClass="strong"/>
+                <ComboBox fx:id="picker" maxWidth="Infinity" prefWidth="170"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Type" styleClass="strong"/>
+                <ComboBox fx:id="type" promptText="All types" prefWidth="140"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="From" styleClass="strong"/>
+                <DatePicker fx:id="from" prefWidth="141" editable="false"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Through" styleClass="strong"/>
+                <DatePicker fx:id="to" prefWidth="141" editable="false"/>
+            </VBox>
+            <Button fx:id="apply" text="Apply" minWidth="76" onAction="#apply"/>
+            <Button fx:id="reset" text="Reset" minWidth="76" onAction="#reset" styleClass="secondary"/>
+        </FlowPane>
+        <TableView fx:id="ledger" VBox.vgrow="ALWAYS" minHeight="100"/>
+        <FlowPane styleClass="toolbar" hgap="10" vgap="8" alignment="CENTER_LEFT">
+            <Label fx:id="count"/>
+            <Button fx:id="previous" text="←  Previous" onAction="#previous" styleClass="secondary"/>
+            <Button fx:id="next" text="Next  →" onAction="#next"/>
+            <Button fx:id="reverseEntry" text="Reverse Selected" onAction="#reverse" styleClass="secondary"/>
+            <Button fx:id="exportCsv" text="Export Statement (CSV)" onAction="#export"/>
+        </FlowPane>
+    </VBox>
+</VBox>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parking.desktop.controller.ReportsController">
+  <padding><Insets top="20" right="22" bottom="24" left="22"/></padding>
+
+  <VBox spacing="10" styleClass="card"><Label text="Revenue Report" styleClass="card-title"/>
+    <FlowPane hgap="10" vgap="10">
+      <ComboBox fx:id="periodBox" styleClass="input"/>
+      <Button text="Load Report" onAction="#load" styleClass="primary-button"/>
+      <Button text="Export CSV" onAction="#exportCsv" styleClass="secondary-button"/>
+    </FlowPane>
+    <Label fx:id="summaryLabel" styleClass="result-label" wrapText="true"/>
+    <BarChart fx:id="revenueChart" title="Revenue" prefHeight="320"><xAxis><CategoryAxis/></xAxis><yAxis><NumberAxis/></yAxis></BarChart>
+  </VBox>
+  <VBox spacing="10" styleClass="card"><Label text="Vehicle, Occupancy and Utilization" styleClass="card-title"/><TextArea fx:id="reportArea" editable="false" prefHeight="260" styleClass="mono-area"/></VBox>
+  <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+
+</VBox>

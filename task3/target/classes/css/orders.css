@@ -1,0 +1,73 @@
+.app-root {
+    -fx-background-color: #f4f7fb;
+    -fx-font-family: "Segoe UI";
+}
+
+.header {
+    -fx-background-color: #172554;
+    -fx-padding: 18 24 18 24;
+    -fx-alignment: center-left;
+}
+
+.header-actions {
+    -fx-alignment: center-right;
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.sidebar {
+    -fx-background-color: white;
+    -fx-padding: 22;
+    -fx-pref-width: 280;
+    -fx-border-color: transparent #dbe3ef transparent transparent;
+}
+
+.content {
+    -fx-padding: 22;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.text-field,
+.combo-box,
+.table-view {
+    -fx-background-radius: 6;
+}
+
+.primary-button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.secondary-button {
+    -fx-background-color: #e8eef8;
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: bold;
+}
+
+.close-button {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+    -fx-font-weight: bold;
+}
+
+.status {
+    -fx-padding: 8;
+}
+
+.status.success {
+    -fx-text-fill: #166534;
+}
+
+.status.error {
+    -fx-text-fill: #b91c1c;
+}
