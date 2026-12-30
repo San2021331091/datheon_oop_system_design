@@ -32,27 +32,27 @@ Full details: [task2/notification-dispatch-engine/README.md](task2/notification-
 
 ### Task 3 — Order Management Pipeline
 
-No app screenshot yet for this task.
+![Order Management Pipeline](task3/screenshots/order-pipeline.png)
 
 Full details: [task3/README.md](task3/README.md)
 
 ### Task 4 — Smart Parking Lot Management System
 
-![Smart Parking dashboard banner](task4/smart-parking-system/parking-desktop/src/main/resources/images/dashboard-banner.jpg)
+![Smart Parking dashboard](task4/smart-parking-system/docs/screenshots/dashboard.png)
 
-![Parking lot](task4/smart-parking-system/parking-desktop/src/main/resources/images/parking-lot.jpg)
+![Vehicle entry](task4/smart-parking-system/docs/screenshots/vehicle-entry.png)
 
-![Parking exit](task4/smart-parking-system/parking-desktop/src/main/resources/images/exit.jpg)
+![Vehicle exit](task4/smart-parking-system/docs/screenshots/vehicle-exit.png)
 
-![Smart Parking login background](task4/smart-parking-system/parking-desktop/src/main/resources/images/login-background.png)
+![Parking floors](task4/smart-parking-system/docs/screenshots/parking-floors.png)
 
-![Compact car](task4/smart-parking-system/parking-desktop/src/main/resources/images/vehicles/compact-car.jpg)
+![Ticket history](task4/smart-parking-system/docs/screenshots/ticket-history.png)
 
-![SUV](task4/smart-parking-system/parking-desktop/src/main/resources/images/vehicles/suv.jpg)
+![Pricing](task4/smart-parking-system/docs/screenshots/pricing.png)
 
-![Motorcycle](task4/smart-parking-system/parking-desktop/src/main/resources/images/vehicles/motorcycle.jpg)
+![Reports](task4/smart-parking-system/docs/screenshots/reports.png)
 
-![EV charging](task4/smart-parking-system/parking-desktop/src/main/resources/images/vehicles/ev-charging.jpg)
+![Settings](task4/smart-parking-system/docs/screenshots/settings.png)
 
 #### UML Class Diagram — Smart Parking
 

@@ -6,6 +6,10 @@ A Java 21 / Spring Boot order pipeline demonstrating:
 - **Factory:** `PaymentHandlerFactory` creates Credit Card, UPI, PayPal, or Crypto handlers
 - **Observer:** order events broadcast to logistics, invoicing, and email listeners
 
+## Screenshot
+
+![Order Management Pipeline](screenshots/order-pipeline.png)
+
 ## Run
 
 ```powershell
