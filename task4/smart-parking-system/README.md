@@ -22,32 +22,32 @@ EV Charging. The default seed layout is 3 floors, 110 slots.
 
 ## 📸 Image Gallery
 
-Real screenshots of the app (1280×720), taken after the responsive-layout and
-logo update. Demo data is shown.
+Images bundled with the app, shown after the responsive-layout and
+logo update.
 
-### Dashboard — live availability, revenue and ticket activity
-![Dashboard](docs/screenshots/dashboard.png)
+### Dashboard banner
+![Smart Parking dashboard banner](parking-desktop/src/main/resources/images/dashboard-banner.jpg)
 
-### Vehicle Entry — park a vehicle and issue a ticket
-![Vehicle Entry](docs/screenshots/vehicle-entry.png)
+### Parking lot
+![Parking lot](parking-desktop/src/main/resources/images/parking-lot.jpg)
 
-### Vehicle Exit — check the fee, pay and drive out
-![Vehicle Exit](docs/screenshots/vehicle-exit.png)
+### Parking exit
+![Parking exit](parking-desktop/src/main/resources/images/exit.jpg)
 
-### Parking Floors — floor-wise slot map with live status
-![Parking Floors](docs/screenshots/parking-floors.png)
+### Login background
+![Smart Parking login background](parking-desktop/src/main/resources/images/login-background.png)
 
-### Ticket History — searchable, filterable ticket list
-![Ticket History](docs/screenshots/ticket-history.png)
+### Compact car
+![Compact car](parking-desktop/src/main/resources/images/vehicles/compact-car.jpg)
 
-### Pricing Management — hourly rates and dynamic multipliers
-![Pricing Management](docs/screenshots/pricing-management.png)
+### SUV
+![SUV](parking-desktop/src/main/resources/images/vehicles/suv.jpg)
 
-### Reports — revenue, occupancy and vehicle statistics
-![Reports](docs/screenshots/reports.png)
+### Motorcycle
+![Motorcycle](parking-desktop/src/main/resources/images/vehicles/motorcycle.jpg)
 
-### Settings — lot name, currency, allocation strategy, theme
-![Settings](docs/screenshots/settings.png)
+### EV charging
+![EV charging](parking-desktop/src/main/resources/images/vehicles/ev-charging.jpg)
 
 ## Features
 
