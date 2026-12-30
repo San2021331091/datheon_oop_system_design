@@ -10,7 +10,7 @@ Citytouch (City Bank), BRAC Bank Astha, NexusPay (Dutch-Bangla Bank), Revolut, M
 and Chase. See [docs/banking-app-research.md](docs/banking-app-research.md) for the
 comparison table and sources.
 
-![Finora desktop dashboard with fictional BDT balances](docs/dashboard.png)
+![Finora desktop dashboard with fictional BDT balances](src/main/resources/images/reference.png)
 
 ## Run on Windows
 
@@ -150,7 +150,7 @@ reset it in Settings. If every admin password is lost, delete the rows from
 `app_users` in the Prisma Console / SQL editor and the next launch offers
 first-run setup again.
 
-![Finora first-run admin setup, green gradient](docs/login.png)
+![Finora first-run admin setup, green gradient](src/main/resources/images/logo.png)
 
 The Finora logo (emerald gradient rounded square, white bank pediment and
 columns) lives in `src/main/resources/images/logo.svg` with PNG renders
@@ -202,7 +202,7 @@ Services wrap balance changes and immutable ledger inserts in one transaction. T
 finora/
   .env.example, .gitignore, docker-compose.yml, pom.xml
   mvnw, mvnw.cmd, .mvn/wrapper/maven-wrapper.properties
-  README.md, docs/dashboard.png
+  README.md
   src/main/java/com/finora/
     FinoraApplication.java
     config/        Policies, DatabaseEnvironmentPostProcessor (Prisma Postgres
@@ -236,7 +236,7 @@ finora/
     fxml/          shell, dashboard, accounts, transactions, payments, pay-transfer,
                    scheduled, products, cards, goals, loans, alerts, ledger,
                    reports, monthly, settings, login
-  docs/            dashboard.png, login.png, banking-app-research.md
+  docs/            banking-app-research.md
   src/test/java/com/finora/
     BankingIntegrationTest, BankingUpgradeIntegrationTest, DatabaseTestSupport,
     DesktopSmokeTest, domain/AccountTest, domain/BankingProductsTest,
@@ -261,7 +261,7 @@ Tests normally use a disposable PostgreSQL 16 Testcontainers instance. Without a
 
 The original build on Windows with Java 21.0.10 and PostgreSQL 16.8 passed all 21 tests with no skips, including the JavaFX workflow across the original seven screens.
 
-The current suite is **83 tests** (including admin login/multi-admin, forgot-password reset, card activation/unblock, the 25%-of-balance card daily-limit cap, demo-data removal, seeding-off-by-default, monthly payment-day preservation, page-scrolling layout guards and automatic monthly-interest catch-up on sign-in), verified on Linux with JDK 21 and PostgreSQL 16.4: 82 passing in the headless run, plus the JavaFX workflow test verified under Xvfb, which scrolls Pay & Transfer and Settings to the bottom at the 920×600 minimum window size. Every screen scrolls vertically (mouse wheel and scrollbar) when its content is taller than the window; tables scroll their own rows first and forward the wheel to the page at their limit. The upgraded build (green gradient design, Payments, Cards & Loans, Alerts) was verified on Linux with JDK 21 and PostgreSQL 16.4: all 36 tests passed with no skips. After the switch to Prisma Postgres, the suite is 56 tests — the previous 36 plus 14 `DatabaseConfigTest` and 6 `StartupFailureClassifierTest` unit tests covering pooled/direct URL parsing (including quoted `DATABASE_URL` values and rejecting `prisma://` Accelerate strings), encoded passwords, `sslmode`, schema selection, direct-twin derivation from a pooled `DATABASE_URL` (pooled runtime only with `FINORA_USE_POOLED=true`), the JDBC fallback, the missing-configuration message, and categorised startup errors (config/auth/connection/SSL/migration) — all passing against a local PostgreSQL 16.4, including the JavaFX workflow test. Live Prisma Postgres itself was not exercised from the build machine (no credentials there); the first run on Windows with your `.env` is the live check. `docs/dashboard.png` is the refreshed green-gradient dashboard. With the BCrypt admin login added, the suite became 61 tests. The current build — multi-admin management, banking-grade password policy with live checklist and always-masked fields, custom Finora logo (window/taskbar icon + login/header), scrollable responsive layout, card activation/unblock lifecycle, and queued tab loading so Goals/Loans account pickers populate — passes **68/68 tests, 0 skipped** on Linux with JDK 21 and local PostgreSQL, including the JavaFX workflow (first-run setup → login → all screens at 1100×690 → add second admin in Settings → Cards at 1280×720 → block/issue/activate card → logout) with screenshots inspected at minimum and laptop sizes. `docs/login.png` and `docs/dashboard.png` are refreshed from that run. Live Prisma Postgres and the Windows taskbar icon remain unverified until the next run on Windows.
+The current suite is **83 tests** (including admin login/multi-admin, forgot-password reset, card activation/unblock, the 25%-of-balance card daily-limit cap, demo-data removal, seeding-off-by-default, monthly payment-day preservation, page-scrolling layout guards and automatic monthly-interest catch-up on sign-in), verified on Linux with JDK 21 and PostgreSQL 16.4: 82 passing in the headless run, plus the JavaFX workflow test verified under Xvfb, which scrolls Pay & Transfer and Settings to the bottom at the 920×600 minimum window size. Every screen scrolls vertically (mouse wheel and scrollbar) when its content is taller than the window; tables scroll their own rows first and forward the wheel to the page at their limit. The upgraded build (green gradient design, Payments, Cards & Loans, Alerts) was verified on Linux with JDK 21 and PostgreSQL 16.4: all 36 tests passed with no skips. After the switch to Prisma Postgres, the suite is 56 tests — the previous 36 plus 14 `DatabaseConfigTest` and 6 `StartupFailureClassifierTest` unit tests covering pooled/direct URL parsing (including quoted `DATABASE_URL` values and rejecting `prisma://` Accelerate strings), encoded passwords, `sslmode`, schema selection, direct-twin derivation from a pooled `DATABASE_URL` (pooled runtime only with `FINORA_USE_POOLED=true`), the JDBC fallback, the missing-configuration message, and categorised startup errors (config/auth/connection/SSL/migration) — all passing against a local PostgreSQL 16.4, including the JavaFX workflow test. Live Prisma Postgres itself was not exercised from the build machine (no credentials there); the first run on Windows with your `.env` is the live check. `src/main/resources/images/reference.png` is the refreshed green-gradient dashboard. With the BCrypt admin login added, the suite became 61 tests. The current build — multi-admin management, banking-grade password policy with live checklist and always-masked fields, custom Finora logo (window/taskbar icon + login/header), scrollable responsive layout, card activation/unblock lifecycle, and queued tab loading so Goals/Loans account pickers populate — passes **68/68 tests, 0 skipped** on Linux with JDK 21 and local PostgreSQL, including the JavaFX workflow (first-run setup → login → all screens at 1100×690 → add second admin in Settings → Cards at 1280×720 → block/issue/activate card → logout) with screenshots inspected at minimum and laptop sizes. `docs/login.png` and `src/main/resources/images/reference.png` are refreshed from that run. Live Prisma Postgres and the Windows taskbar icon remain unverified until the next run on Windows.
 
 ## Limitations
 
