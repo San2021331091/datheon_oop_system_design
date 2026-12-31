@@ -20,7 +20,6 @@ documentation.
 
 ![Finora dashboard reference](task1/finora/src/main/resources/images/reference.png)
 
-![Finora logo](task1/finora/src/main/resources/images/logo.png)
 
 Full details: [task1/finora/README.md](task1/finora/README.md)
 
